@@ -323,6 +323,7 @@ class App extends Component {
                     <div className={classes.row} key={'r' + index}>
                       {row.map((seat, seatNum) => (
                         <Seat
+                          key={seatNum}
                           row={index}
                           col={seatNum}
                           reserved={seat === 1 && true}

@@ -6,6 +6,8 @@ const styles = theme => ({
   seat: {
     color: '#fff',
     backgroundColor: 'green',
+    border: 0,
+    font: 'inherit',
     padding: '8px',
     margin: '4px',
     cursor: 'pointer',
@@ -33,8 +35,11 @@ class Seat extends React.Component {
 
     return (
       <Paper
+        component="button"
+        type="button"
         className={classes.seat}
-        key={'s' + col + row}
+        aria-label={`Row ${row + 1}, Seat ${col + 1}`}
+        aria-pressed={reserved}
         style={{ backgroundColor: `${reserved ? 'red' : 'green'}` }}
         onClick={() => this.clickHandler(row, col)}
       >
